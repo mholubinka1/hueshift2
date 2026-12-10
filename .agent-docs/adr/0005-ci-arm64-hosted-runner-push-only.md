@@ -60,6 +60,20 @@ Known limits:
    15 minute build attempts). A newer run that gives up pushes nothing; the next commit or a
    manual run publishes it.
 
+## Rollout (2026-12-10)
+
+- PR #472 merged. The merge run and a manual `master` run both built on `ubuntu-24.04-arm`,
+  the wait step reported clear, and `:latest` was published as `arm64`. A cold build takes
+  about a minute; a cached one, a few seconds.
+- The Pi was updated to `:latest` (`sha256:40f6e836…`) at once rather than waiting for
+  Watchtower, and ran cleanly through the 18:00 sunset transition.
+- `hueshift-runner` was then unregistered and removed from the Pi, leaving no self-hosted
+  runners there. That freed its service (~130 MiB RAM) and 1.5 GB of disk; the Pi's
+  available memory went from 1,337 MB to 1,664 MB.
+
+Left open: CI still runs no tests or format checks (only the `pre-push` hook does), and
+`auto_request_review.yml` fails to start on every `pull_request_target` run.
+
 ## Going back to the Pi
 
 This is not a one-line change. It means:
