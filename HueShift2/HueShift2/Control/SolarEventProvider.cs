@@ -34,7 +34,7 @@ namespace HueShift2.Control
                 if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux) || RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
                     return TimeZoneInfo.FindSystemTimeZoneById(ianaTimeZone);
 
-                throw new PlatformNotSupportedException();
+      throw new PlatformNotSupportedException();
             }
             catch (Exception e)
             {
