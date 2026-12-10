@@ -5,6 +5,15 @@ on:
     branches:
       - '**'
 
+# Each master run has a group of its own, so none is ever cancelled or held pending behind
+# another; the wait step below alone keeps their pushes in merge order. Keying on the commit
+# was rejected: GitHub keeps one pending run per group, so of three runs of one commit (a
+# push and two manual runs) the middle one would be cancelled. Superseded branch runs are
+# cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/master' && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
 permissions:
   contents: read
 
@@ -13,6 +22,9 @@ jobs:
     # GitHub-hosted ARM builds the same native linux/arm64 image the Pi runs. Going back
     # to a self-hosted runner is not a one-line change: see ADR 0005.
     runs-on: ubuntu-24.04-arm
+    permissions:
+      contents: read
+      actions: read
     env:
       DOCKER_REGISTRY: docker.io
       DOCKER_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/hueshift2
@@ -39,6 +51,23 @@ jobs:
       # no local layer cache, so without it every build starts from scratch.
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
+
+      # Hosted runners run master builds in parallel; an older, slower run must not push
+      # :latest after a newer one. Fails closed after 30 minutes, so nothing is pushed.
+      # Known limits:
+      #   1. Re-running a superseded master run still overwrites :latest with its older image.
+      #   2. Only the newest 100 master runs are checked.
+      #   3. All branches share :dev, so parallel branch builds can overwrite each other's
+      #      push. Accepted: nothing deploys :dev.
+      # Tests: .github/scripts/tests/wait-for-older-master-runs.test.sh
+      - name: Wait for older master runs
+        if: >-
+          success() && github.ref == 'refs/heads/master' &&
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        timeout-minutes: 35
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/wait-for-older-master-runs.sh
 
       # Builds from the local checkout rather than a remote git#{sha} fetch (the old
       # docker/build-push-action default) — the remote-fetch path was a confirmed source
