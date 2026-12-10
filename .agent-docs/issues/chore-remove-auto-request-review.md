@@ -1,4 +1,4 @@
-> Work complete — PR ready to merge.
+> PR #475 ready to merge. The acceptance criteria are checked on GitHub after merge.
 
 # Issues: chore-remove-auto-request-review
 
@@ -19,8 +19,8 @@ Code Owner Review ruleset. Mark the hardening spec's deferred follow-up as done.
 
 ### Acceptance criteria
 
-- [x] Given the change is merged, when the next PR is opened, then no Auto Request Review run starts for it.
-- [x] Given the change is merged, when Dependabot next opens a PR, then its timeline shows mholubinka1 requested as reviewer, with no Auto Request Review run.
-- [x] Given the change is merged, when CODEOWNERS and the rulesets on master are inspected, then they are unchanged.
+- [ ] Given the change is merged, when the next PR is opened, then no Auto Request Review run starts for it.
+- [ ] Given the change is merged, when Dependabot next opens a PR, then its timeline shows mholubinka1 requested as reviewer, with no Auto Request Review run.
+- [ ] Given the change is merged, when CODEOWNERS and the rulesets on master are inspected, then they are unchanged.
 
 ---
