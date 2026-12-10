@@ -92,5 +92,5 @@ git config core.hooksPath .githooks
 | Hook | Runs on | Check |
 |------|---------|-------|
 | `pre-commit` | every commit | `dotnet build` — solution must compile; `dotnet format` — auto-applies fixes and aborts if files were changed |
-| `pre-push` | every push | `dotnet format --verify-no-changes` — code must be formatted; `dotnet test`; the CI wait-script tests in `.github/scripts/tests/` (need `jq`) |
+| `pre-push` | every push | `dotnet format --verify-no-changes` — code must be formatted; `dotnet test` with a 68% line-coverage floor; the CI wait-script tests in `.github/scripts/tests/` (need `jq`) |
 

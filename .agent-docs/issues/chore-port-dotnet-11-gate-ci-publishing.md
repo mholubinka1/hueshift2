@@ -64,6 +64,6 @@ the README hooks table and ADR 0005's "Left open" note.
 
 - [ ] Given a push with clean formatting, passing tests and coverage at or above the floor, when CI runs, then Format_and_Test passes, reports line coverage, and the image publishes.
 - [ ] Given a push with a formatting violation, when CI runs, then the format step fails and the image job is skipped.
-- [ ] Given line coverage below the floor, when the tests run with coverage, then the run fails and names the threshold.
+- [x] Given line coverage below the floor, when the tests run with coverage, then the run fails and names the threshold.
 
 ---

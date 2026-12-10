@@ -71,9 +71,12 @@ Known limits:
   runners there. That freed its service (~130 MiB RAM) and 1.5 GB of disk; the Pi's
   available memory went from 1,337 MB to 1,664 MB.
 
-Left open: CI still runs no tests or format checks (only the `pre-push` hook does), and
-`auto_request_review.yml` fails to start on every `pull_request_target` run (since removed:
-CODEOWNERS already requests reviews; see spec `chore-remove-auto-request-review`).
+Left open: line coverage is below `agent.md`'s 80% minimum.
+
+Since closed: CI checks formatting and runs the tests with a 68% line-coverage floor before
+publishing (spec `chore-port-dotnet-11-gate-ci-publishing`), and `auto_request_review.yml`,
+which failed to start on every `pull_request_target` run, was removed because CODEOWNERS
+already requests reviews (spec `chore-remove-auto-request-review`).
 
 ## Going back to the Pi
 

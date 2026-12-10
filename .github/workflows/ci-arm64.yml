@@ -21,7 +21,31 @@ permissions:
   contents: read
 
 jobs:
+  # Gates publishing: the image job needs this one.
+  Format_and_Test:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore HueShift2/HueShift2.sln
+
+      - name: Check formatting
+        run: dotnet format HueShift2/HueShift2.sln --verify-no-changes --no-restore
+
+      - name: Test with coverage
+        run: dotnet test HueShift2/HueShift2.sln --no-restore /p:CollectCoverage=true
+
   ARM64_Image_Build_and_Push:
+    needs: Format_and_Test
     # GitHub-hosted ARM builds the same native linux/arm64 image the Pi runs. Going back
     # to a self-hosted runner is not a one-line change: see ADR 0005.
     runs-on: ubuntu-24.04-arm
