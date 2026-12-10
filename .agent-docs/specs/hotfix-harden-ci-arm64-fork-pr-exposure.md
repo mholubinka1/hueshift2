@@ -119,7 +119,7 @@ code review:
 
 - Deleting `auto_request_review.yml` / `reviewers.yml` — deferred to a
   follow-up PR after CODEOWNERS is confirmed working on a real post-merge
-  PR.
+  PR. Done in `chore-remove-auto-request-review`.
 - Any change to Copilot auto-review settings — already resolved
   account-wide.
 - Manually setting "Require approval for all outside collaborators" — no
