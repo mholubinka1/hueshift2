@@ -79,7 +79,7 @@ docker compose up -d
 
 ### Prerequisites
 
-- .NET 10 SDK
+- .NET 11 SDK
 
 ### Git hooks
 
