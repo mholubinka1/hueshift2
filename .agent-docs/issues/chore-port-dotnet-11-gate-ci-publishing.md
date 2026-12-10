@@ -39,8 +39,8 @@ macOS pass and the full suite runs on the maintainer's Mac.
 
 ### Acceptance criteria
 
-- [ ] Given the Solar Event Provider runs on macOS with an IANA zone configured, when events for a date are requested, then it returns them instead of throwing.
-- [ ] Given the full suite runs on macOS, when the tests run, then all of them pass.
+- [x] Given the Solar Event Provider runs on macOS with an IANA zone configured, when events for a date are requested, then it returns them instead of throwing.
+- [x] Given the full suite runs on macOS, when the tests run, then all of them pass.
 
 ---
 
