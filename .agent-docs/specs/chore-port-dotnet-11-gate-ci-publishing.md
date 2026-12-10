@@ -18,7 +18,7 @@ Windows and Linux, so the `pre-push` hook would fail there on every push.
 hueshift2 moves to .NET 11 for build, tests and the runtime image. Every push runs a format
 check and the tests with coverage on Linux; any failure, or line coverage under the floor,
 stops that push's image from publishing and the run names the failing check. The floor
-starts at today's coverage so it can only rise. The timezone lookup works on macOS, so the
+starts just under today's coverage and is raised by hand as tests are added. The timezone lookup works on macOS, so the
 full suite and the `pre-push` hook pass on the maintainer's Mac.
 
 ## User Stories
