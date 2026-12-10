@@ -17,7 +17,7 @@ Code Owner Review ruleset. Mark the hardening spec's deferred follow-up as done.
 
 ### Acceptance criteria
 
-- [ ] Given the workflow and reviewers.yml are deleted, when this PR's branch is pushed, then no new Auto Request Review run starts for it.
+- [ ] Given the change is merged, when the next PR is opened, then no Auto Request Review run starts for it.
 - [ ] Given the change is merged, when Dependabot next opens a PR, then its timeline shows mholubinka1 requested as reviewer, with no Auto Request Review run.
 - [ ] Given the change is merged, when CODEOWNERS and the rulesets on master are inspected, then they are unchanged.
 

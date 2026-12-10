@@ -46,10 +46,11 @@ on a real PR.
 ## Testing Decisions
 
 - There is no code to test. Behaviour is verified on GitHub, the one seam:
-  - this PR starts no `Auto Request Review` run (`gh run list --workflow
-    auto_request_review.yml` shows nothing new after the push);
+  - after merge, the next PR starts no `Auto Request Review` run (`gh run list --branch
+    <its branch>`). This PR itself still starts one: `pull_request_target` runs the
+    workflow file from the base branch, which keeps it until merge;
   - after merge, the next Dependabot PR's timeline shows `review_requested` for
-    `mholubinka1`, with no workflow run.
+    `mholubinka1`, with no `Auto Request Review` run.
 - No automated guard against the workflow returning: the user judged it not worth the
   upkeep.
 - Prior art: the hardening spec verified CODEOWNERS and the ruleset the same way, through
