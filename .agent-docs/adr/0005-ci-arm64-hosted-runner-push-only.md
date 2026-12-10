@@ -22,6 +22,14 @@ only, so it ignores `:buildcache`. The retry step's timeout went from 5 to 15 mi
 allow for a build with an empty cache. The `Docker info` debug step was dropped: on a fresh
 hosted runner it shows nothing useful.
 
+## Manual runs
+
+`workflow_dispatch` (no inputs) republishes without a code change, e.g. to pick up a patched
+base image. A manual run builds with `--no-cache`, so it is a real rebuild rather than a
+replay of cached layers; it still writes a fresh cache. On master it publishes `:latest`
+after the same wait as a push. On any other branch it pushes `:dev`, which nothing deploys,
+so it can prove a build without a throwaway commit.
+
 ## Publishing `:latest` in merge order
 
 The Pi runner ran one job at a time, so master builds published in order. Hosted runners run
