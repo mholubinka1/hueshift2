@@ -91,3 +91,4 @@ full suite and the `pre-push` hook pass on the maintainer's Mac.
 
 - .NET 11 is supported until 2028-11-14.
 - The test job adds about 1–2 minutes before the image job starts.
+- The first CI run of the gate failed a timing-dependent test in the Local Hue Client Manager: cancelling registration can surface as either an operation-cancelled or a task-cancelled exception. The test now accepts either, so the gate does not block publishing on a race.
