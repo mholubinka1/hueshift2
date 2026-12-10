@@ -67,7 +67,7 @@ _Avoid_: Connected, online, available
 ### Manual Override and Drift
 
 **Manual Override**:
-The condition where a HueShift-controlled light is on and its CT is outside the configured [Coolest, Warmest] range, or its colour mode is XY (where XY cannot be converted to an in-range CT value), or its colour mode is HS or unknown. Clears on power cycle or on a Solar/FirstRun Reset.
+A condition in which a HueShift-controlled light that is on has a CT outside [Coolest, Warmest], or a colour mode that cannot be read as an in-range CT (XY that cannot be converted, HS, or unknown). It clears on power cycle or on a Solar/FirstRun Reset.
 _Avoid_: User override, light override
 
 **Drift**:
@@ -75,7 +75,7 @@ The condition where a HueShift-controlled light is on and its Network Light dive
 _Avoid_: Divergence, out-of-sync
 
 **Reset**:
-Clears Manual Override on all lights and sets `SyncRequired`, triggered on FirstRun and Solar transitions. Ensures lights return to app control after sunrise/sunset.
+The clearing of Manual Override on all lights and the setting of `SyncRequired`, triggered on FirstRun and Solar transitions. Ensures lights return to app control after sunrise/sunset.
 _Avoid_: Clear override, force sync
 
 ### Colour Temperature
@@ -145,11 +145,11 @@ A scheduled colour temperature update issued every TransitionInterval seconds, t
 _Avoid_: Regular transition, periodic update, scheduled transition
 
 **Solar Transition**:
-A transition triggered when a Sunrise or Sunset threshold is crossed; also triggers a Reset, clearing Manual Override on all lights.
+A transition triggered when a Sunrise or Sunset threshold is crossed; it also carries a Reset, clearing Manual Override on all lights.
 _Avoid_: Sunrise transition, sunset transition (use Solar Transition for both)
 
 **FirstRun Transition**:
-The transition issued when the app starts; discovers all non-excluded lights and applies the cached command to lights that are on.
+The transition issued at app startup, applying the cached command to non-excluded lights that are on.
 _Avoid_: Startup transition, initial sync
 
 **Sync**:
@@ -157,42 +157,38 @@ A fire-and-forget correction command over `BasicTransitionDuration`, issued when
 _Avoid_: Re-sync, correction command, force update
 
 **Transition Settling Period**:
-A fixed 10-second window after any commanded transition during which Drift and Manual Override checks are suppressed, allowing the Bridge to apply the command before state is re-evaluated.
+A fixed 10-second window after a commanded transition during which Drift and Manual Override checks are suppressed, allowing the Bridge to apply the command before state is re-evaluated.
 _Avoid_: Grace period, settling window, sync window
 
 ### Scheduling and Coordination
 
 **Light Registry**:
-Owns the runtime collection of Light Control Pairs. Handles Bridge discovery, new light registration (applying the cached command if not excluded), lost light removal, and live LightsToExclude filtering.
+The runtime collection of Light Control Pairs, kept current against the Bridge: discovered, added, removed when lost, and filtered by LightsToExclude.
 _Avoid_: Light store, light manager, light collection
 
 **Light Synchroniser**:
-Computes which lights require a Sync and dispatches commands. Groups commands by target state for logging. Fire-and-forget.
+The fire-and-forget dispatcher that issues Sync commands to the lights that have Drift.
 _Avoid_: Syncer, light sender, command dispatcher
 
 **Light Controller**:
-Top-level facade coordinating the Light Registry and Light Synchroniser. Receives Refresh and Transition commands from the scheduler. Maintains a cached light command for new light initialisation.
+The top-level facade over the Light Registry and Light Synchroniser, and the entry point for Refresh and Transition commands from the scheduler. It holds the cached light command used to initialise new lights.
 _Avoid_: Light manager, controller (alone)
 
 **Schedule Provider**:
-Determines whether a transition is due, what type it is, how long it takes, whether it resets Manual Override, and what the target light state should be.
+The per-mode source of a transition decision: whether one is due, its Transition Type and duration, whether it resets Manual Override, and the target light state.
 _Avoid_: Transition provider, scheduler (alone)
 
 **Light Scheduler**:
-Implements the mode-specific polling loop. Resolves a Schedule Provider, then executes transitions or refreshes based on the provider's decision.
-_Avoid_: Scheduler (alone), polling loop
+The mode-specific component that resolves a Schedule Provider and carries out its decision as a refresh or a transition.
+_Avoid_: Scheduler (alone)
 
 **Light Schedule Worker**:
-The background service that drives the polling loop. Calls `scheduler.Execute()` every PollingFrequency seconds and tracks `lastRunTime` and `lastTransitionTime`.
-_Avoid_: Worker, background service, poller
+The background service that runs the Light Scheduler every PollingFrequency seconds.
+_Avoid_: Worker, background service
 
 **Adaptive Schedule Provider**:
-The concrete Schedule Provider for Adaptive mode. Refreshes Solar Events once per day, clamps them to Solar Transition Time Limits, and determines FirstRun, Solar, Adaptive, or Null transition types.
+The Schedule Provider for Adaptive mode. It refreshes Solar Events once per day, clamps them to Solar Transition Time Limits, and selects FirstRun, Solar, Adaptive, or Null transition types.
 _Avoid_: Adaptive provider, solar provider
-
-**Polling**:
-The background loop that runs every PollingFrequency seconds to evaluate whether a transition or sync is due.
-_Avoid_: Tick, loop, refresh cycle
 
 ### Configuration
 

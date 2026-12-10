@@ -31,7 +31,7 @@ namespace HueShift2.Control
                     var windowsId = TZConvert.IanaToWindows(ianaTimeZone);
                     return TimeZoneInfo.FindSystemTimeZoneById(windowsId);
                 }
-                if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+                if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux) || RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
                     return TimeZoneInfo.FindSystemTimeZoneById(ianaTimeZone);
 
                 throw new PlatformNotSupportedException();
