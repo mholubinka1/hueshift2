@@ -47,8 +47,7 @@ them in parallel, and an older, slower run could leave `:latest` on an older ima
   failed or empty API answer counts as "not clear yet", and after 30 minutes it exits 1
   naming the blocking runs, so nothing is pushed. The job needs `actions: read` for this.
 - The script is tested by `.github/scripts/tests/wait-for-older-master-runs.test.sh`, which
-  runs it against a fake `gh`. Nothing runs that test automatically: CI builds only and the
-  `pre-push` hook runs `dotnet test`. Run it by hand after changing the script.
+  runs it against a fake `gh`. The `pre-push` hook runs it; CI does not, as it only builds.
 
 Known limits:
 
