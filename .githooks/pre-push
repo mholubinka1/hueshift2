@@ -6,3 +6,6 @@ echo "[pre-push] Format check passed."
 echo "[pre-push] Running tests..."
 dotnet test HueShift2/HueShift2.sln -v q
 echo "[pre-push] Tests passed."
+echo "[pre-push] Testing CI scripts..."
+.github/scripts/tests/wait-for-older-master-runs.test.sh
+echo "[pre-push] CI script tests passed."

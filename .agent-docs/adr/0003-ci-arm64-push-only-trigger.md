@@ -1,5 +1,8 @@
 # ARM64 CI workflow triggers on push only, not pull_request
 
+**Superseded by [ADR-0005](0005-ci-arm64-hosted-runner-push-only.md).** CI no longer runs on
+a self-hosted runner. The push-only trigger stays, for a different reason.
+
 `ci-armv7.yml` ran on `push` and `pull_request` against a self-hosted ARM64
 runner (`hueshift-runner`), with an unconditional `actions/checkout@v2` and no
 `ref:` override. On a public repo, this let any stranger open a fork PR and
