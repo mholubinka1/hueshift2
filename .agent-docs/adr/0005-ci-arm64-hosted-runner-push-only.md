@@ -72,7 +72,8 @@ Known limits:
   available memory went from 1,337 MB to 1,664 MB.
 
 Left open: CI still runs no tests or format checks (only the `pre-push` hook does), and
-`auto_request_review.yml` fails to start on every `pull_request_target` run.
+`auto_request_review.yml` fails to start on every `pull_request_target` run (since removed:
+CODEOWNERS already requests reviews; see spec `chore-remove-auto-request-review`).
 
 ## Going back to the Pi
 
