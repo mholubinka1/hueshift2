@@ -18,7 +18,7 @@ on the .NET 11 runtime image, and pin SDK 11.0.101 in a new global.json. Update 
 ### Acceptance criteria
 
 - [x] Given both projects target net11.0 and global.json pins 11.0.101, when the solution is built, then it builds with no errors and no NU1510 warning.
-- [ ] Given the Dockerfile uses the .NET 11 SDK and runtime images, when CI builds the image on the branch, then it pushes an arm64 :dev.
+- [x] Given the Dockerfile uses the .NET 11 SDK and runtime images, when CI builds the image on the branch, then it pushes an arm64 :dev.
 - [ ] Given the change is merged and the Pi runs the new :latest, when a sync cycle has passed, then its logs show no error, fatal or unhandled-exception lines, the config loads, and memory is near its usual level.
 
 ---
@@ -62,8 +62,8 @@ the README hooks table and ADR 0005's "Left open" note.
 
 ### Acceptance criteria
 
-- [ ] Given a push with clean formatting, passing tests and coverage at or above the floor, when CI runs, then Format_and_Test passes, reports line coverage, and the image publishes.
-- [ ] Given a push with a formatting violation, when CI runs, then the format step fails and the image job is skipped.
+- [x] Given a push with clean formatting, passing tests and coverage at or above the floor, when CI runs, then Format_and_Test passes, reports line coverage, and the image publishes.
+- [x] Given a push with a formatting violation, when CI runs, then the format step fails and the image job is skipped.
 - [x] Given line coverage below the floor, when the tests run with coverage, then the run fails and names the threshold.
 
 ---
