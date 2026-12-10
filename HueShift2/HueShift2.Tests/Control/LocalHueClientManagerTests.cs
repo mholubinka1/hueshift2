@@ -93,8 +93,9 @@ namespace HueShift2.Tests.Control
         public async Task AssertConnected_CancelsRegistration_AfterConfiguredTimeout()
         {
             // Given: no connection, no stored key, registration always fails.
-            // RegistrationTimeoutSeconds = 0: CancelAfter(0) calls Cancel() synchronously (per .NET semantics),
-            // so the CancellationToken is already cancelled when RegisterApplication checks it.
+            // RegistrationTimeoutSeconds = 0: the token is cancelled at once, either before the retry loop
+            // checks it (OperationCanceledException) or during the retry delay (TaskCanceledException, a
+            // subclass); which one depends on timing, so the assertion accepts the whole family.
             // If the code ignored config and used the hardcoded default of 120, CancelAfter(120000) would
             // not fire quickly and the test would hang — proving the config value is read.
             var (manager, hueClient, _) = BuildManager(
@@ -106,7 +107,7 @@ namespace HueShift2.Tests.Control
                 .Returns(Task.FromException<string?>(new Exception("bridge not ready")));
 
             // When / Then
-            await Assert.ThrowsAsync<OperationCanceledException>(() => manager.AssertConnected());
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => manager.AssertConnected());
         }
     }
 }
