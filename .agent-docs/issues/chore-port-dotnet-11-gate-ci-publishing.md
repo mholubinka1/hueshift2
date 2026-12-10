@@ -1,3 +1,5 @@
+> Work complete — PR ready to merge.
+
 # Issues: chore-port-dotnet-11-gate-ci-publishing
 
 ## Port to .NET 11
